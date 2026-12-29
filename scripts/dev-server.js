@@ -28,7 +28,7 @@ const MIME = {
     '.ico': 'image/x-icon',
 };
 
-const 允许的静态前缀 = ['/css/', '/js/', '/admin/'];
+const 允许的静态前缀 = ['/css/', '/js/', '/assets/', '/admin/'];
 
 function 加载环境变量() {
     const 文件 = path.join(根目录, '.env');
