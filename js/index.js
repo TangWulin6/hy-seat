@@ -288,9 +288,9 @@ window.addEventListener('load', function () {
     });
 });
 (function() {
-    // 设计稿的基准宽度和高度
-    const DESIGN_WIDTH = 1080;
-    const DESIGN_HEIGHT = 720;
+    // 设计稿的基准宽度和高度（16:9，礼堂大屏）
+    const DESIGN_WIDTH = 1920;
+    const DESIGN_HEIGHT = 1080;
 
     function calcRate() {
         const appRef = document.getElementById('scaling-wrapper');
