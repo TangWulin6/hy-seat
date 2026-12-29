@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+    <meta charset="UTF-8">
+    <title>后台 · 座位抽取权重</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<div id="登录视图" class="登录视图">
+    <form id="登录表单" class="卡片 登录卡片">
+        <h1>后台管理</h1>
+        <p class="副标题">座位抽取权重调整 · 仅管理员可见</p>
+        <label class="字段">
+            <span>管理密码</span>
+            <input type="password" id="密码输入" autocomplete="current-password" required>
+        </label>
+        <button type="submit" class="主按钮">登录</button>
+        <p id="登录提示" class="提示"></p>
+    </form>
+</div>
+
+<div id="管理视图" class="管理视图" hidden>
+    <header class="顶栏">
+        <div class="顶栏标题">
+            <h1>座位抽取权重</h1>
+            <span id="状态栏" class="状态栏"></span>
+        </div>
+        <div class="顶栏操作">
+            <button id="保存按钮" class="主按钮">保存并生效</button>
+            <button id="放弃按钮" class="次按钮">放弃未保存修改</button>
+            <button id="恢复默认按钮" class="次按钮">全部恢复默认</button>
+            <button id="退出按钮" class="次按钮">退出登录</button>
+        </div>
+    </header>
+
+    <div id="提示条" class="提示条" hidden></div>
+
+    <main class="主体">
+        <section class="座位区">
+            <div class="工具栏">
+                <button id="全选按钮" class="小按钮">全选</button>
+                <button id="清空选择按钮" class="小按钮">清空选择</button>
+                <span class="说明">点击座位选中 / 取消；点击左侧排号选中整排；按住 Shift 点击可选中一段连续座位</span>
+            </div>
+
+            <div class="座位滚动">
+                <div id="座位网格" class="座位网格"></div>
+            </div>
+
+            <div class="图例">
+                <span class="图例项"><i class="色块 权重零"></i>0（不参与抽取）</span>
+                <span class="图例项"><i class="色块 权重降低"></i>低于默认</span>
+                <span class="图例项"><i class="色块 权重默认"></i>默认（×1）</span>
+                <span class="图例项"><i class="色块 权重升高"></i>高于默认（颜色越深倍率越高）</span>
+                <span class="图例项"><i class="色块 已选中示例"></i>已选中</span>
+            </div>
+        </section>
+
+        <aside class="侧栏">
+            <div class="卡片">
+                <h2>已选座位 <span id="已选数量" class="计数">0</span></h2>
+                <div id="快捷值" class="快捷值"></div>
+                <label class="字段">
+                    <span>自定义倍率（0–100）</span>
+                    <input type="number" id="自定义权重" min="0" max="100" step="0.1" value="1">
+                </label>
+                <div class="按钮行">
+                    <button id="应用权重按钮" class="主按钮 小按钮">应用到已选</button>
+                    <button id="已选恢复默认按钮" class="次按钮 小按钮">已选恢复默认</button>
+                </div>
+                <div class="分隔"></div>
+                <label class="字段">
+                    <span>整排设置</span>
+                    <select id="排选择"></select>
+                </label>
+                <div class="按钮行">
+                    <button id="整排应用按钮" class="次按钮 小按钮">把当前倍率应用到整排</button>
+                </div>
+                <div class="分隔"></div>
+                <div class="按钮行">
+                    <button id="只保留已选按钮" class="次按钮 小按钮">除已选外全部设为 0</button>
+                </div>
+                <p class="说明">“除已选外全部设为 0”会生成大量覆盖项，保存前建议先用试抽确认效果。</p>
+            </div>
+
+            <div class="卡片">
+                <h2>当前覆盖</h2>
+                <div id="覆盖概览" class="概览"></div>
+                <div id="覆盖明细" class="覆盖明细"></div>
+            </div>
+
+            <div class="卡片">
+                <h2>试抽验证</h2>
+                <div class="试抽参数">
+                    <label class="字段 小字段">
+                        <span>次数</span>
+                        <input type="number" id="试抽次数" min="1" max="20000" value="500">
+                    </label>
+                    <label class="字段 小字段">
+                        <span>人数</span>
+                        <input type="number" id="试抽人数" min="1" max="6" value="1">
+                    </label>
+                    <label class="字段 小字段">
+                        <span>范围</span>
+                        <select id="试抽范围">
+                            <option value="全部">全部</option>
+                            <option value="不含中间0排">不含中间0排</option>
+                            <option value="不含第0排">不含第0排</option>
+                        </select>
+                    </label>
+                </div>
+                <button id="试抽按钮" class="次按钮 小按钮">按当前设置试抽</button>
+                <div id="试抽结果" class="试抽结果"></div>
+            </div>
+
+            <div class="卡片">
+                <h2>变更记录</h2>
+                <div id="变更记录" class="变更记录"></div>
+            </div>
+        </aside>
+    </main>
+</div>
+
+<script src="../js/seats.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

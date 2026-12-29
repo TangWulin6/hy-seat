@@ -1,0 +1,473 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #1f2933;
+    background: #f4f6f9;
+}
+
+h1, h2 {
+    margin: 0;
+    font-weight: 600;
+}
+
+h1 { font-size: 18px; }
+h2 { font-size: 15px; margin-bottom: 10px; }
+
+button, input, select {
+    font-family: inherit;
+    font-size: 14px;
+}
+
+button {
+    cursor: pointer;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    padding: 7px 14px;
+    transition: background 0.15s, border-color 0.15s, opacity 0.15s;
+}
+
+button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.主按钮 {
+    background: #2f6fed;
+    color: #fff;
+}
+
+.主按钮:hover:not(:disabled) { background: #2559c9; }
+
+.次按钮 {
+    background: #fff;
+    color: #33404d;
+    border-color: #c9d3dd;
+}
+
+.次按钮:hover:not(:disabled) { background: #f0f4f8; }
+
+.小按钮 {
+    padding: 5px 10px;
+    font-size: 13px;
+}
+
+/* ---------- 登录 ---------- */
+
+.登录视图 {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.登录卡片 {
+    width: 100%;
+    max-width: 360px;
+}
+
+.副标题 {
+    margin: 6px 0 18px;
+    color: #66727f;
+    font-size: 13px;
+}
+
+.字段 {
+    display: block;
+    margin-bottom: 12px;
+}
+
+.字段 > span {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 13px;
+    color: #4a5560;
+}
+
+.字段 input,
+.字段 select {
+    width: 100%;
+    padding: 7px 10px;
+    border: 1px solid #c9d3dd;
+    border-radius: 6px;
+    background: #fff;
+}
+
+.小字段 {
+    margin-bottom: 0;
+}
+
+.提示 {
+    margin: 10px 0 0;
+    font-size: 13px;
+    color: #c0392b;
+    min-height: 20px;
+}
+
+/* ---------- 管理视图 ---------- */
+
+.顶栏 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 12px 20px;
+    background: #fff;
+    border-bottom: 1px solid #e1e7ee;
+}
+
+.顶栏标题 {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.状态栏 {
+    font-size: 13px;
+    color: #66727f;
+}
+
+.顶栏操作 {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.提示条 {
+    margin: 12px 20px 0;
+    padding: 9px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    border: 1px solid #cfe0ff;
+    background: #eef4ff;
+    color: #244b8f;
+}
+
+.提示条.成功 {
+    border-color: #bfe3c9;
+    background: #eefaf1;
+    color: #1f6b3a;
+}
+
+.提示条.错误 {
+    border-color: #f2c2c0;
+    background: #fdeeed;
+    color: #a5281f;
+}
+
+.主体 {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 16px 20px 32px;
+}
+
+.座位区 {
+    flex: 1 1 auto;
+    min-width: 0;
+    background: #fff;
+    border: 1px solid #e1e7ee;
+    border-radius: 10px;
+    padding: 14px;
+}
+
+.侧栏 {
+    flex: 0 0 340px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.卡片 {
+    background: #fff;
+    border: 1px solid #e1e7ee;
+    border-radius: 10px;
+    padding: 14px;
+}
+
+.工具栏 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.说明 {
+    font-size: 12px;
+    color: #66727f;
+    margin: 8px 0 0;
+}
+
+.座位滚动 {
+    overflow: auto;
+    border: 1px solid #edf1f5;
+    border-radius: 8px;
+    padding: 10px;
+    max-height: calc(100vh - 260px);
+    min-height: 320px;
+}
+
+.座位网格 {
+    display: inline-block;
+    min-width: max-content;
+}
+
+.网格行 {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    margin-bottom: 3px;
+}
+
+.行号 {
+    flex: 0 0 46px;
+    font-size: 12px;
+    color: #2f6fed;
+    background: none;
+    border: 1px dashed transparent;
+    padding: 2px 4px;
+    text-align: left;
+    border-radius: 4px;
+}
+
+.行号:hover {
+    border-color: #9cc3f5;
+    background: #f2f7ff;
+}
+
+.网格分隔 {
+    height: 8px;
+}
+
+.过道 {
+    flex: 0 0 10px;
+}
+
+.单元 {
+    flex: 0 0 26px;
+    height: 22px;
+    padding: 0;
+    font-size: 10px;
+    border: 1px solid #c9d3dd;
+    border-radius: 3px;
+    background: #fff;
+    color: #33404d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.单元:hover { border-color: #2f6fed; }
+
+.单元.权重降低 {
+    background: #e8f1ff;
+    border-color: #9cc3f5;
+    color: #24508f;
+}
+
+.单元.升1 { background: #fff1e3; border-color: #f5c79b; color: #8a4b12; }
+.单元.升2 { background: #ffdcbd; border-color: #f0ac6c; color: #7a3f0c; }
+.单元.升3 { background: #ffc08f; border-color: #e8893d; color: #5f2f06; }
+.单元.升4 { background: #f79d5c; border-color: #d46a1c; color: #40200a; }
+
+.单元.权重零 {
+    background: #eceff2;
+    border-color: #b8c0c8;
+    color: #8b959f;
+    text-decoration: line-through;
+}
+
+.单元.已选中 {
+    outline: 2px solid #2f6fed;
+    outline-offset: 1px;
+}
+
+.图例 {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+    font-size: 12px;
+    color: #66727f;
+}
+
+.图例项 {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.色块 {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border: 1px solid #c9d3dd;
+    border-radius: 3px;
+    background: #fff;
+}
+
+.色块.权重零 { background: #eceff2; border-color: #b8c0c8; }
+.色块.权重降低 { background: #e8f1ff; border-color: #9cc3f5; }
+.色块.权重默认 { background: #fff; }
+.色块.权重升高 { background: #ffc08f; border-color: #e8893d; }
+.色块.已选中示例 { background: #fff; outline: 2px solid #2f6fed; outline-offset: 1px; }
+
+.计数 {
+    display: inline-block;
+    min-width: 22px;
+    padding: 0 6px;
+    margin-left: 4px;
+    border-radius: 10px;
+    background: #eef4ff;
+    color: #244b8f;
+    font-size: 12px;
+    text-align: center;
+}
+
+.快捷值 {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.快捷值 button {
+    padding: 4px 9px;
+    font-size: 13px;
+    background: #f4f6f9;
+    border-color: #dfe6ee;
+    color: #33404d;
+}
+
+.快捷值 button:hover { background: #e8eef6; }
+
+.按钮行 {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+}
+
+.分隔 {
+    height: 1px;
+    background: #edf1f5;
+    margin: 12px 0;
+}
+
+.概览 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    font-size: 13px;
+}
+
+.概览项 {
+    background: #f7f9fb;
+    border-radius: 6px;
+    padding: 8px 10px;
+}
+
+.概览项 b {
+    display: block;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.概览项 span {
+    color: #66727f;
+    font-size: 12px;
+}
+
+.覆盖明细 {
+    margin-top: 10px;
+    max-height: 180px;
+    overflow: auto;
+    font-size: 12px;
+    border-top: 1px solid #edf1f5;
+    padding-top: 8px;
+}
+
+.明细项 {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 3px 6px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.明细项:hover { background: #f2f7ff; }
+
+.明细项.已选中 { background: #e8f1ff; }
+
+.试抽参数 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.试抽结果 {
+    margin-top: 10px;
+    font-size: 12px;
+}
+
+.试抽行 {
+    display: grid;
+    grid-template-columns: 78px 1fr 92px;
+    align-items: center;
+    gap: 8px;
+    padding: 2px 0;
+}
+
+.试抽条 {
+    height: 8px;
+    background: #eef2f6;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.试抽条 i {
+    display: block;
+    height: 100%;
+    background: #2f6fed;
+}
+
+.试抽数 {
+    text-align: right;
+    color: #4a5560;
+    font-variant-numeric: tabular-nums;
+}
+
+.变更记录 {
+    font-size: 12px;
+    color: #4a5560;
+    max-height: 160px;
+    overflow: auto;
+}
+
+.记录项 {
+    padding: 4px 0;
+    border-bottom: 1px dashed #edf1f5;
+}
+
+.空提示 {
+    color: #8b959f;
+    font-size: 12px;
+}
+
+@media (max-width: 1100px) {
+    .主体 { flex-direction: column; }
+    .侧栏 { flex: 1 1 auto; width: 100%; }
+    .座位滚动 { max-height: 60vh; }
+}
