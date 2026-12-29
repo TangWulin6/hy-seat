@@ -43,7 +43,7 @@ body {
 
 .容器 {
     width: 100%;
-    height: calc(100% - 162px);
+    height: calc(100% - 194px);
     overflow: hidden;
 }
 
@@ -71,7 +71,7 @@ body {
 .行 {
     display: flex;
     justify-content: center;
-    margin-bottom: 5px;
+    margin-bottom: 3px;
 }
 
 .行标签 {
@@ -213,9 +213,20 @@ button:disabled {
 .开关 {
     margin-left: 15px;
 }
+.底部标识 {
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    color: #3b9dff;
+}
+
 .社徽 {
-    height: 16px;
+    height: 32px;
     width: auto;
-    vertical-align: middle;
-    margin-right: 4px;
+    display: block;
 }
